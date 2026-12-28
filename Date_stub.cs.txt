@@ -1,0 +1,72 @@
+using System;
+
+namespace DateLib
+{
+    public sealed class Date
+    {
+        public int Day { get; private set; }
+        public int Month { get; private set; }
+        public int Year { get; private set; }
+
+        public Date() : this(1, 1, 2000) { }
+
+        public Date(int day, int month, int year)
+        {
+            if (year < 1 || month < 1 || month > 12 ||
+                day < 1 || day > DaysInMonth(month, year))
+                throw new ArgumentOutOfRangeException("day", "Некоректна дата");
+            Day = day;
+            Month = month;
+            Year = year;
+        }
+
+        public Date(Date other)
+        {
+            if (other == null) throw new ArgumentNullException("other");
+            Day = other.Day;
+            Month = other.Month;
+            Year = other.Year;
+        }
+
+        private static bool Leap(int year)
+        {
+            return year % 400 == 0 || (year % 4 == 0 && year % 100 != 0);
+        }
+
+        private static int DaysInMonth(int month, int year)
+        {
+            int[] days = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+            return month == 2 && Leap(year) ? 29 : days[month - 1];
+        }
+
+        public bool IsLeapYear()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Date AddDay()
+        {
+            throw new NotImplementedException();
+        }
+
+        public int CompareTo(Date other)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override bool Equals(object obj)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override int GetHashCode()
+        {
+            throw new NotImplementedException();
+        }
+
+        public override string ToString()
+        {
+            throw new NotImplementedException();
+        }
+    }
+}
